@@ -36,10 +36,18 @@ while ( $bytesRead = $fh->read( $buffer, 32768 ) ) {
     $crc = Archive::Zip::computeCRC32( $buffer, $crc );
     $total += $bytesRead;
 }
+# Firmware version from the app source, e.g. "v1.3.0", for update checks.
+my $version = "";
+if (open(my $mh, "<", "../ColdOMeter/Core/Inc/main.h")) {
+    while (<$mh>) {
+        $version = $1 if /#define\s+FW_VERSION\s+"(v[0-9.]+)/;
+    }
+    close($mh);
+}
 my $fileCrc = sprintf("%d", $crc);
 my $fileLen = sprintf("%d", $total);
 open(my $oh, ">", "public/firmware.bin.metadata") or die("Can't open metadata file");
-printf $oh "{\n  \"crc32\": $fileCrc,\n  \"length\": $fileLen\n}\n";
+printf $oh "{\n  \"crc32\": $fileCrc,\n  \"length\": $fileLen,\n  \"version\": \"$version\"\n}\n";
 close($oh);
 system("git commit -a -m \"fw push\"");
 system("git push");
