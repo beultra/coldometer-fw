@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Cold-O-Meter</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='3' width='8' height='19' rx='4' fill='%232563eb'/%3E%3Ccircle cx='16' cy='23' r='6.5' fill='%232563eb'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-OAAo4bCW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wSndo1iF.css">
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="19" rx="4" /><circle cx="16" cy="23" r="6.5" /></svg>
+        <span>Cold-O-Meter</span>
+      </div>
+      <div class="top-actions">
+        <label class="unit-toggle" title="Temperature unit">
+          <select id="unit"><option value="F">°F</option><option value="C">°C</option></select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <div id="unsupported" class="notice" hidden>
+        This browser can’t connect to USB devices. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer,
+        or in <b>Chrome</b> on an Android phone. You can still look at data saved earlier, or try the demo.
+      </div>
+
+      <section class="card" id="connect-card">
+        <div class="connect-row">
+          <div>
+            <h1 id="device-title">Connect your thermometer</h1>
+            <p class="muted" id="device-sub">Plug the Cold-O-Meter in with a USB cable, then press Connect.</p>
+          </div>
+          <div class="connect-actions">
+            <button id="connect" class="primary big">Connect</button>
+            <button id="disconnect" class="ghost" hidden>Disconnect</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="auto" checked /> Set the clock and download new data when connecting</label>
+        <div id="status-grid" class="stats" hidden></div>
+        <div class="row-actions" id="device-actions" hidden>
+          <button id="sync">Set clock</button>
+          <button id="download">Download data</button>
+        </div>
+        <p class="muted small" id="demo-line">No device handy? <a href="#" id="demo">Try the demo</a>.</p>
+      </section>
+
+      <div id="progress" class="progress" hidden>
+        <div class="progress-label" id="progress-label"></div>
+        <div class="bar"><div id="progress-fill"></div></div>
+      </div>
+
+      <section class="card" id="data-card">
+        <div class="data-head">
+          <div class="device-pick">
+            <h2>Temperature</h2>
+            <select id="device-select" hidden></select>
+          </div>
+          <div class="ranges" role="group" aria-label="Time range">
+            <button data-range="86400">Day</button>
+            <button data-range="604800" class="on">Week</button>
+            <button data-range="2592000">Month</button>
+            <button data-range="0">All</button>
+          </div>
+        </div>
+        <div id="summary" class="stats"></div>
+        <div id="chart" class="chart"></div>
+        <p class="muted small hint">Drag across the chart to zoom in, double-click to zoom out.</p>
+        <div class="row-actions">
+          <button id="export">Download CSV (shown range)</button>
+          <button id="export-all" class="ghost">Download CSV (everything)</button>
+        </div>
+        <div id="empty" class="empty" hidden>No data yet. Connect a device to download its readings.</div>
+      </section>
+
+      <section class="card" id="settings-card" hidden>
+        <h2>Device settings</h2>
+        <div class="settings">
+          <label>Save a reading every
+            <select id="interval">
+              <option value="1">1 minute</option>
+              <option value="2">2 minutes</option>
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="60">hour</option>
+            </select>
+          </label>
+          <label>Screen stays on for
+            <select id="display-time">
+              <option value="5">5 seconds</option>
+              <option value="10">10 seconds</option>
+              <option value="20">20 seconds</option>
+              <option value="30">30 seconds</option>
+              <option value="60">1 minute</option>
+            </select>
+          </label>
+          <button id="save-settings">Save settings</button>
+        </div>
+        <p class="muted small" id="settings-note">Changing how often readings are saved erases the readings stored on the device. Download them first; they stay saved here.</p>
+
+        <h3>Firmware</h3>
+        <p id="fw-status" class="muted">Checking for updates…</p>
+        <div class="row-actions">
+          <button id="fw-update" class="primary" hidden>Update firmware</button>
+        </div>
+
+        <details class="danger-zone">
+          <summary>More</summary>
+          <div class="row-actions">
+            <button id="clear-device" class="danger">Erase readings on the device</button>
+            <button id="forget" class="danger ghost">Delete this device’s data from this browser</button>
+          </div>
+        </details>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <footer class="muted small">Your readings are stored only in this browser. Nothing is uploaded.</footer>
+  </body>
+</html>
